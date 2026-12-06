@@ -1,0 +1,654 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact CALÉA. We would love to hear from you.">
+  <title>Contact Us — CALÉA</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --pink: #e9a5c0;
+      --soft-pink: #fbedf3;
+      --purple: #795a75;
+      --dark: #76566f;
+      --white: #fffdfd;
+      --text: #887887;
+      --border: #f0e3eb;
+    }
+
+    body {
+      background: var(--white);
+      color: var(--dark);
+      font-family: "DM Sans", sans-serif;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .announcement {
+      background: var(--purple);
+      color: white;
+      text-align: center;
+      padding: 10px;
+      font-size: 10px;
+      letter-spacing: 2px;
+    }
+
+    header {
+      min-height: 78px;
+      padding: 0 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      background: white;
+      position: relative;
+    }
+
+    .brand {
+      font-family: "Playfair Display", serif;
+      font-size: 30px;
+      letter-spacing: 3px;
+      font-weight: 600;
+    }
+
+    .brand span {
+      color: var(--pink);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 27px;
+      font-size: 13px;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--pink);
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 0;
+      background: none;
+      font-size: 24px;
+      color: var(--purple);
+      cursor: pointer;
+    }
+
+    .hero {
+      padding: 90px 20px;
+      text-align: center;
+      background: linear-gradient(110deg, white, #f9eaf2);
+    }
+
+    .eyebrow {
+      color: var(--pink);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(45px, 7vw, 72px);
+      font-weight: 500;
+      line-height: 1.2;
+    }
+
+    .hero h1 em {
+      color: #c48bb0;
+    }
+
+    .hero p {
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.9;
+      max-width: 540px;
+      margin: 22px auto 0;
+    }
+
+    .contact-section {
+      max-width: 1100px;
+      margin: auto;
+      padding: 85px 25px;
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 65px;
+    }
+
+    .contact-info h2,
+    .contact-form h2 {
+      font-family: "Playfair Display", serif;
+      font-size: 35px;
+      font-weight: 500;
+      line-height: 1.3;
+    }
+
+    .intro {
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.9;
+      margin: 20px 0 35px;
+    }
+
+    .info-card {
+      display: flex;
+      gap: 18px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .info-icon {
+      width: 45px;
+      height: 45px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      background: var(--soft-pink);
+      color: var(--pink);
+      font-size: 20px;
+    }
+
+    .info-card h3 {
+      font-family: "Playfair Display", serif;
+      font-size: 19px;
+      font-weight: 500;
+      margin-bottom: 7px;
+    }
+
+    .info-card p,
+    .info-card a {
+      color: var(--text);
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .info-card a:hover {
+      color: var(--pink);
+    }
+
+    .social-note {
+      margin-top: 30px;
+      padding: 25px;
+      background: var(--soft-pink);
+      font-size: 13px;
+      line-height: 1.8;
+      color: var(--text);
+    }
+
+    .social-note strong {
+      display: block;
+      color: var(--dark);
+      font-family: "Playfair Display", serif;
+      font-size: 21px;
+      margin-bottom: 8px;
+    }
+
+    .contact-form {
+      border: 1px solid var(--border);
+      padding: 40px;
+      background: white;
+    }
+
+    .contact-form > p {
+      color: var(--text);
+      font-size: 13px;
+      margin: 13px 0 30px;
+      line-height: 1.8;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      margin-bottom: 9px;
+      color: var(--dark);
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      padding: 15px;
+      border: 1px solid var(--border);
+      background: #fffdfd;
+      color: var(--dark);
+      font-family: "DM Sans", sans-serif;
+      font-size: 13px;
+      outline: none;
+      transition: .2s;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      border-color: var(--pink);
+    }
+
+    textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    .submit-button {
+      width: 100%;
+      padding: 17px;
+      background: var(--purple);
+      color: white;
+      border: none;
+      font-family: "DM Sans", sans-serif;
+      font-size: 13px;
+      cursor: pointer;
+      transition: .3s;
+    }
+
+    .submit-button:hover {
+      background: #9a718f;
+    }
+
+    .form-notice {
+      display: none;
+      margin-top: 20px;
+      padding: 15px;
+      background: var(--soft-pink);
+      color: var(--purple);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .form-notice.show {
+      display: block;
+    }
+
+    .closing {
+      padding: 75px 20px;
+      text-align: center;
+      background: var(--soft-pink);
+    }
+
+    .closing h2 {
+      font-family: "Playfair Display", serif;
+      font-size: 38px;
+      font-weight: 500;
+    }
+
+    .closing p {
+      color: var(--text);
+      font-size: 13px;
+      margin-top: 15px;
+    }
+
+    footer {
+      background: var(--purple);
+      color: white;
+      padding: 55px 8% 25px;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .footer-brand {
+      font-family: "Playfair Display", serif;
+      font-size: 30px;
+      letter-spacing: 3px;
+    }
+
+    .footer-description {
+      font-size: 12px;
+      color: #ead9e4;
+      margin-top: 12px;
+      line-height: 1.8;
+    }
+
+    .footer-links h3 {
+      font-size: 13px;
+      margin-bottom: 15px;
+    }
+
+    .footer-links a {
+      display: block;
+      color: #ead9e4;
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+
+    .copyright {
+      border-top: 1px solid #96758e;
+      padding-top: 20px;
+      margin-top: 40px;
+      text-align: center;
+      font-size: 11px;
+      color: #ead9e4;
+    }
+
+    @media(max-width: 768px) {
+      header {
+        padding: 0 6%;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      nav {
+        display: none;
+        position: absolute;
+        z-index: 10;
+        top: 78px;
+        left: 0;
+        right: 0;
+        background: white;
+        padding: 25px;
+        flex-direction: column;
+        border-bottom: 1px solid var(--border);
+      }
+
+      nav.open {
+        display: flex;
+      }
+
+      .contact-section {
+        grid-template-columns: 1fr;
+        gap: 45px;
+        padding: 60px 20px;
+      }
+
+      .contact-form {
+        padding: 25px 20px;
+      }
+
+      .contact-info h2,
+      .contact-form h2 {
+        font-size: 30px;
+      }
+
+      .closing h2 {
+        font-size: 32px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="announcement">
+    A LITTLE LOVE FOR YOUR EVERYDAY LOOKS · WELCOME TO CALÉA
+  </div>
+
+  <header>
+
+    <a href="index.html" class="brand">
+      CALÉA<span>✿</span>
+    </a>
+
+    <button class="menu-toggle"
+      type="button"
+      aria-label="Buka navigasi"
+      aria-expanded="false">
+      ☰
+    </button>
+
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="produk.html">Shop</a>
+      <a href="keranjang.html">
+        Cart <span class="cart-count">0</span>
+      </a>
+      <a href="checkout.html">Checkout</a>
+      <a href="about.html">About</a>
+      <a href="contact.html" class="active">Contact</a>
+    </nav>
+
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero">
+
+      <p class="eyebrow">WE WOULD LOVE TO HEAR FROM YOU</p>
+
+      <h1>
+        Let's talk,<br>
+        <em>lovely.</em>
+      </h1>
+
+      <p>
+        Have a question, a little suggestion, or just want
+        to say hello? We're always happy to hear from you.
+      </p>
+
+    </section>
+
+    <!-- CONTACT CONTENT -->
+    <section class="contact-section">
+
+      <div class="contact-info">
+
+        <p class="eyebrow">GET IN TOUCH</p>
+
+        <h2>
+          We'd love to make your day a little sweeter.
+        </h2>
+
+        <p class="intro">
+          Your experience means so much to us.
+          Whether you need help with your order,
+          product information, or anything else,
+          feel free to reach out.
+        </p>
+
+        <div class="info-card">
+          <div class="info-icon">♡</div>
+          <div>
+            <h3>Email Us</h3>
+            <a href="mailto:hello@calea.com">
+              hello@calea.com
+            </a>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-icon">✿</div>
+          <div>
+            <h3>Instagram</h3>
+            <p>@yourcalea</p>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-icon">✧</div>
+          <div>
+            <h3>Customer Care</h3>
+            <p>Monday – Saturday</p>
+            <p>09.00 – 17.00 WIB</p>
+          </div>
+        </div>
+
+        <div class="social-note">
+          <strong>A little note from CALÉA ♡</strong>
+          We appreciate every message, every kind word,
+          and every little moment you share with us.
+          Thank you for being part of our story.
+        </div>
+
+      </div>
+
+      <!-- CONTACT FORM -->
+      <div class="contact-form">
+
+        <p class="eyebrow">SEND US A MESSAGE</p>
+
+        <h2>Say hello, lovely!</h2>
+
+        <p>
+          Fill in the form below and tell us what's on your mind.
+        </p>
+
+        <form id="contactForm">
+
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input
+              type="text"
+              id="name"
+              placeholder="Your lovely name"
+              required>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input
+              type="email"
+              id="email"
+              placeholder="you@example.com"
+              required>
+          </div>
+
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <select id="subject" required>
+              <option value="">Choose a subject</option>
+              <option>Order Information</option>
+              <option>Product Question</option>
+              <option>Payment & Delivery</option>
+              <option>Feedback & Suggestions</option>
+              <option>Other Questions</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Your Message</label>
+            <textarea
+              id="message"
+              placeholder="Write your message here..."
+              required></textarea>
+          </div>
+
+          <button type="submit" class="submit-button">
+            Send Message ♡
+          </button>
+
+          <div class="form-notice" id="formNotice"
+            role="status" aria-live="polite">
+          </div>
+
+        </form>
+
+      </div>
+
+    </section>
+
+    <!-- CLOSING -->
+    <section class="closing">
+
+      <p class="eyebrow">WITH LOVE, CALÉA</p>
+
+      <h2>Thank you for being here. ♡</h2>
+
+      <p>
+        A little softness, a little love, and a lot of you.
+      </p>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+
+    <div class="footer-content">
+
+      <div>
+        <div class="footer-brand">CALÉA ✿</div>
+
+        <p class="footer-description">
+          A little softness in every style.<br>
+          Made for your everyday moments ♡
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <h3>Explore</h3>
+        <a href="index.html">Home</a>
+        <a href="produk.html">Shop</a>
+        <a href="about.html">Our Story</a>
+        <a href="contact.html">Contact</a>
+      </div>
+
+      <div class="footer-links">
+        <h3>Discover</h3>
+        <a href="keranjang.html">Cart</a>
+        <a href="checkout.html">Checkout</a>
+      </div>
+
+    </div>
+
+    <div class="copyright">
+      © <span id="year"></span> CALÉA. Made with a little love ♡
+    </div>
+
+  </footer>
+
+  <script>
+    // Mobile navigation
+    const menuToggle = document.querySelector(".menu-toggle");
+    const nav = document.querySelector("nav");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = nav.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", isOpen);
+      menuToggle.textContent = isOpen ? "×" : "☰";
+    });
+
+    // Footer year
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+    // Demo contact form
+    const contactForm = document.getElementById("contactForm");
+    const formNotice = document.getElementById("formNotice");
+
+    contactForm.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const customerName =
+        document.getElementById("name").value.trim();
+
+      formNotice.textContent =
+        "Thank you, " + customerName +
+        " ♡ Your message has been received in this demo. " +
+        "No email has been sent yet.";
+
+      formNotice.classList.add("show");
+
+      contactForm.reset();
+    });
+  </script>
+
+</body>
+</html>
