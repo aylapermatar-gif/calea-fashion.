@@ -1,59 +1,175 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Discover romantic fashion pieces and everyday essentials at CALÉA.">
+
   <title>Shop the Collection — CALÉA</title>
+
+  <!-- GOOGLE FONTS -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- JQUERY -->
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-  <script src="js/app.js" defer></script>
-  <script src="js/produk.js" defer></script>
+
+  <!-- JAVASCRIPT -->
+  <script src="app.js" defer></script>
+  <script src="produk.js" defer></script>
 </head>
+
 <body>
-  <div class="announcement">A LITTLE LOVE FOR YOUR EVERYDAY LOOKS · WELCOME TO CALÉA</div>
+
+  <!-- ANNOUNCEMENT -->
+  <div class="announcement">
+    A LITTLE LOVE FOR YOUR EVERYDAY LOOKS · WELCOME TO CALÉA
+  </div>
+
+  <!-- HEADER -->
   <header class="site-header">
-    <a class="brand" href="index.html">CALÉA<span>✿</span></a>
-    <button class="menu-toggle" type="button" aria-label="Buka navigasi" aria-expanded="false">☰</button>
+
+    <a class="brand" href="index.html">
+      CALÉA<span>✿</span>
+    </a>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-label="Buka navigasi"
+      aria-expanded="false">
+      ☰
+    </button>
+
     <nav class="main-nav" aria-label="Navigasi utama">
-      <a href="index.html">Home</a><a class="active" href="produk.html">Shop</a>
-      <a href="keranjang.html">Cart <span class="cart-count">0</span></a><a href="checkout.html">Checkout</a>
+
+      <a href="index.html">Home</a>
+
+      <a class="active" href="produk.html">Shop</a>
+
+      <a href="keranjang.html">
+        Cart <span class="cart-count">0</span>
+      </a>
+
+      <a href="checkout.html">Checkout</a>
+
+      <a href="about.html">About</a>
+
+      <a href="contact.html">Contact</a>
+
     </nav>
+
   </header>
 
+  <!-- MAIN CONTENT -->
   <main class="page-main section-wrap">
-    <p class="eyebrow">THE CALÉA EDIT</p>
-    <h1 class="page-title">Find your <em>favorite.</em></h1>
-    <p class="page-lead">A lovely mix of romantic pieces and everyday essentials.</p>
 
-    <section class="catalog-tools" aria-label="Pencarian dan filter produk">
+    <!-- PAGE INTRO -->
+    <p class="eyebrow">
+      THE CALÉA EDIT
+    </p>
+
+    <h1 class="page-title">
+      Find your <em>favorite.</em>
+    </h1>
+
+    <p class="page-lead">
+      A lovely mix of romantic pieces and everyday essentials.
+    </p>
+
+    <!-- SEARCH AND FILTER -->
+    <section
+      class="catalog-tools"
+      aria-label="Pencarian dan filter produk">
+
       <label class="search-box">
+
         <span aria-hidden="true">⌕</span>
-        <input id="searchInput" type="search" placeholder="Search your favorite pieces..." aria-label="Cari produk">
+
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Search your favorite pieces..."
+          aria-label="Cari produk">
+
       </label>
-      <select id="categoryFilter" aria-label="Filter kategori">
+
+      <select
+        id="categoryFilter"
+        aria-label="Filter kategori">
+
         <option value="all">All collections</option>
         <option value="Feminine">Feminine</option>
         <option value="Casual">Casual</option>
         <option value="Layers">Lovely Layers</option>
+
       </select>
+
     </section>
 
+    <!-- PRODUCT INFORMATION -->
     <div class="catalog-meta">
-      <span id="productCount">Loading collection...</span>
-      <span>Made with a little love ♡</span>
+
+      <span id="productCount">
+        Loading collection...
+      </span>
+
+      <span>
+        Made with a little love ♡
+      </span>
+
     </div>
-    <section id="productGrid" class="product-grid" aria-live="polite"></section>
-    <p id="emptyMessage" class="empty-message" hidden>No pieces found. Try another keyword or category.</p>
-    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- PRODUCT GRID -->
+    <section
+      id="productGrid"
+      class="product-grid"
+      aria-live="polite">
+    </section>
+
+    <!-- EMPTY MESSAGE -->
+    <p
+      id="emptyMessage"
+      class="empty-message"
+      hidden>
+
+      No pieces found. Try another keyword or category.
+
+    </p>
+
+    <!-- TOAST NOTIFICATION -->
+    <div
+      id="toast"
+      class="toast"
+      role="status"
+      aria-live="polite">
+    </div>
+
   </main>
 
+  <!-- FOOTER -->
   <footer class="site-footer">
-    <a class="brand footer-brand" href="index.html">CALÉA<span>✿</span></a>
-    <p>A little softness in every style.</p>
-    <small>© <span id="year"></span> CALÉA. Made with love.</small>
+
+    <a class="brand footer-brand" href="index.html">
+      CALÉA<span>✿</span>
+    </a>
+
+    <p>
+      A little softness in every style.
+    </p>
+
+    <small>
+      © <span id="year"></span> CALÉA. Made with love.
+    </small>
+
   </footer>
+
 </body>
 </html>
