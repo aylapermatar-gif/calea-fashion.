@@ -1,14 +1,179 @@
-// Data dan fungsi katalog produk CALÉA
-const products=[
-{id:1,name:"Rosalie Blouse",category:"Feminine",price:189000,label:"BESTSELLER",image:"https://images.unsplash.com/photo-1564257577-1a2d3c6f4a7a?auto=format&fit=crop&w=700&q=85"},
-{id:2,name:"Amora Midi Dress",category:"Dresses",price:289000,label:"NEW",image:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=700&q=85"},
-{id:3,name:"Celeste Cardigan",category:"Knitwear",price:239000,label:"",image:"https://images.unsplash.com/photo-1627225924765-552d49cf47ad?auto=format&fit=crop&w=700&q=85"},
-{id:4,name:"Luna Ribbon Top",category:"Feminine",price:169000,label:"LOVED",image:"https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=700&q=85"},
-{id:5,name:"Elodie Skirt",category:"Bottoms",price:219000,label:"",image:"https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?auto=format&fit=crop&w=700&q=85"},
-{id:6,name:"Daisy Knit Top",category:"Knitwear",price:199000,label:"NEW",image:"https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=700&q=85"},
-{id:7,name:"Sienna Everyday Pants",category:"Bottoms",price:259000,label:"",image:"https://images.unsplash.com/photo-1506629905607-d9a8a7e3f4f4?auto=format&fit=crop&w=700&q=85"},
-{id:8,name:"Mila Floral Dress",category:"Dresses",price:319000,label:"BESTSELLER",image:"https://images.unsplash.com/photo-1612336307429-8a898d10e223?auto=format&fit=crop&w=700&q=85"}];
-const productRupiah=n=>new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(n);
-function addProductToCart(id,size){const p=products.find(x=>x.id===Number(id));if(!p)return;if(!size){showToast("Pilih ukuran terlebih dahulu ya.");return}const cart=getCartData(),old=cart.find(x=>x.id===p.id&&x.size===size);if(old)old.quantity++;else cart.push({...p,size,quantity:1});localStorage.setItem("caleaCart",JSON.stringify(cart));updateCartCount();showToast(p.name+" berhasil ditambahkan ♡")}
-function renderProducts(){const grid=document.getElementById("productGrid");if(!grid)return;const q=(document.getElementById("productSearch")?.value||"").toLowerCase(),cat=document.getElementById("categoryFilter")?.value||"All";const found=products.filter(p=>(p.name.toLowerCase().includes(q)||p.category.toLowerCase().includes(q))&&(cat==="All"||p.category===cat));document.getElementById("productCount").textContent=found.length+" pieces";if(!found.length){grid.innerHTML='<p class="empty-message">Produk tidak ditemukan ♡</p>';return}grid.innerHTML=found.map(p=>`<article class="product-card"><div class="product-photo-wrap">${p.label?`<span class="product-label">${p.label}</span>`:""}<img class="product-photo" src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x750/f8eaf1/76566f?text=CALEA'"></div><div class="product-info"><span class="product-category">${p.category}</span><h3>${p.name}</h3><div class="product-price">${productRupiah(p.price)}</div><div class="product-actions"><select id="size-${p.id}" aria-label="Ukuran ${p.name}"><option value="">Size</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option></select><button class="btn" onclick="addProductToCart(${p.id},document.getElementById('size-${p.id}').value)">Add to bag</button></div></div></article>`).join("")}
-document.addEventListener("DOMContentLoaded",()=>{renderProducts();document.getElementById("productSearch")?.addEventListener("input",renderProducts);document.getElementById("categoryFilter")?.addEventListener("change",renderProducts)});
+// CALÉA — katalog produk
+// Pastikan folder assets/products ikut di-upload ke GitHub.
+
+const products = [
+    {
+        id: 1,
+        name: "Rosalie Blouse",
+        category: "Feminine",
+        price: 189000,
+        label: "BESTSELLER",
+        image: "assets/products/rosalie-blouse.jpg"
+    },
+    {
+        id: 2,
+        name: "Amora Midi Dress",
+        category: "Dresses",
+        price: 289000,
+        label: "NEW",
+        image: "assets/products/amora-midi-dress.jpg"
+    },
+    {
+        id: 3,
+        name: "Celeste Cardigan",
+        category: "Knitwear",
+        price: 239000,
+        label: "",
+        image: "assets/products/celeste-cardigan.jpg"
+    },
+    {
+        id: 4,
+        name: "Luna Ribbon Top",
+        category: "Feminine",
+        price: 169000,
+        label: "LOVED",
+        image: "assets/products/luna-ribbon-top.jpg"
+    },
+    {
+        id: 5,
+        name: "Elodie Skirt",
+        category: "Bottoms",
+        price: 219000,
+        label: "",
+        image: "assets/products/elodie-skirt.jpg"
+    },
+    {
+        id: 6,
+        name: "Daisy Knit Top",
+        category: "Knitwear",
+        price: 199000,
+        label: "NEW",
+        image: "assets/products/daisy-knit-top.jpg"
+    },
+    {
+        id: 7,
+        name: "Sienna Everyday Pants",
+        category: "Bottoms",
+        price: 259000,
+        label: "",
+        image: "assets/products/sienna-everyday-pants.jpg"
+    },
+    {
+        id: 8,
+        name: "Mila Floral Dress",
+        category: "Dresses",
+        price: 319000,
+        label: "BESTSELLER",
+        image: "assets/products/mila-floral-dress.jpg"
+    }
+];
+
+function productRupiah(number) {
+    return new Intl.NumberFormat("id-ID", {
+        style: "currency",
+        currency: "IDR",
+        maximumFractionDigits: 0
+    }).format(number);
+}
+
+function addProductToCart(id, size) {
+    const product = products.find(item => item.id === Number(id));
+
+    if (!product) return;
+
+    if (!size) {
+        showToast("Pilih ukuran terlebih dahulu ya ♡");
+        return;
+    }
+
+    const cart = getCartData();
+    const existing = cart.find(item =>
+        item.id === product.id && item.size === size
+    );
+
+    if (existing) {
+        existing.quantity += 1;
+    } else {
+        cart.push({
+            ...product,
+            size: size,
+            quantity: 1
+        });
+    }
+
+    localStorage.setItem("caleaCart", JSON.stringify(cart));
+    updateCartCount();
+    showToast(product.name + " berhasil ditambahkan ke bag ♡");
+}
+
+function renderProducts() {
+    const grid = document.getElementById("productGrid");
+    const count = document.getElementById("productCount");
+    const searchInput = document.getElementById("productSearch");
+    const categoryFilter = document.getElementById("categoryFilter");
+
+    if (!grid) return;
+
+    const keyword = (searchInput?.value || "").trim().toLowerCase();
+    const category = categoryFilter?.value || "All";
+
+    const filteredProducts = products.filter(product => {
+        const matchesSearch =
+            product.name.toLowerCase().includes(keyword) ||
+            product.category.toLowerCase().includes(keyword);
+        const matchesCategory = category === "All" || product.category === category;
+        return matchesSearch && matchesCategory;
+    });
+
+    if (count) {
+        count.textContent = filteredProducts.length + " pieces";
+    }
+
+    if (filteredProducts.length === 0) {
+        grid.innerHTML = '<p class="empty-message">Produk tidak ditemukan ♡</p>';
+        return;
+    }
+
+    grid.innerHTML = filteredProducts.map(product => `
+        <article class="product-card">
+            <div class="product-photo-wrap">
+                ${product.label ? `<span class="product-label">${product.label}</span>` : ""}
+                <img
+                    class="product-photo"
+                    src="${product.image}"
+                    alt="${product.name}"
+                    loading="lazy"
+                    onerror="this.onerror=null; this.src='https://placehold.co/600x750/f8eaf1/76566f?text=CALEA'"
+                >
+            </div>
+
+            <div class="product-info">
+                <span class="product-category">${product.category}</span>
+                <h3>${product.name}</h3>
+                <div class="product-price">${productRupiah(product.price)}</div>
+
+                <div class="product-actions">
+                    <select id="size-${product.id}" aria-label="Ukuran ${product.name}">
+                        <option value="">Size</option>
+                        <option value="XS">XS</option>
+                        <option value="S">S</option>
+                        <option value="M">M</option>
+                        <option value="L">L</option>
+                        <option value="XL">XL</option>
+                    </select>
+                    <button class="btn" type="button"
+                        onclick="addProductToCart(${product.id}, document.getElementById('size-${product.id}').value)">
+                        Add to bag
+                    </button>
+                </div>
+            </div>
+        </article>
+    `).join("");
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+    renderProducts();
+
+    document.getElementById("productSearch")?.addEventListener("input", renderProducts);
+    document.getElementById("categoryFilter")?.addEventListener("change", renderProducts);
+});
