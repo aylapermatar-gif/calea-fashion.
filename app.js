@@ -1,40 +1,5 @@
-
-// CALÉA — interaksi umum semua halaman
-
-// Fungsi untuk memperbarui jumlah barang di keranjang
-function updateCartCount() {
-  const cart = JSON.parse(localStorage.getItem("caleaCart")) || [];
-
-  const totalItems = cart.reduce(
-    (sum, item) => sum + Number(item.quantity || 0), 0
-  );
-
-  document.querySelectorAll(".cart-count").forEach(element => {
-    element.textContent = totalItems;
-  });
-}
-
-document.addEventListener("DOMContentLoaded", function () {
-
-  // Navigasi mobile
-  const menuButton = document.querySelector(".menu-toggle");
-  const navigation = document.querySelector(".main-nav");
-
-  if (menuButton && navigation) {
-    menuButton.addEventListener("click", function () {
-      const isOpen = navigation.classList.toggle("open");
-      menuButton.setAttribute("aria-expanded", String(isOpen));
-      menuButton.textContent = isOpen ? "×" : "☰";
-    });
-  }
-
-  // Tahun footer
-  const yearElement = document.querySelector("#year");
-
-  if (yearElement) {
-    yearElement.textContent = new Date().getFullYear();
-  }
-
-  // Update jumlah keranjang
-  updateCartCount();
-});
+// Fungsi umum CALÉA
+function getCartData(){try{return JSON.parse(localStorage.getItem("caleaCart"))||[]}catch(e){return[]}}
+function updateCartCount(){const n=getCartData().reduce((s,p)=>s+Number(p.quantity||0),0);document.querySelectorAll(".cart-count").forEach(x=>x.textContent=n)}
+function showToast(message){let t=document.getElementById("siteToast");if(!t){t=document.createElement("div");t.id="siteToast";t.className="toast";document.body.appendChild(t)}t.textContent=message;t.classList.add("show");clearTimeout(window.caleaToastTimer);window.caleaToastTimer=setTimeout(()=>t.classList.remove("show"),2300)}
+document.addEventListener("DOMContentLoaded",()=>{const b=document.querySelector(".menu-toggle"),n=document.querySelector(".main-nav");if(b&&n)b.addEventListener("click",()=>{n.classList.toggle("open");b.setAttribute("aria-expanded",n.classList.contains("open"))});document.querySelectorAll(".current-year").forEach(x=>x.textContent=new Date().getFullYear());updateCartCount()});
